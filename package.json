@@ -1,0 +1,16 @@
+{
+  "name": "nightline",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "description": "",
+  "dependencies": {
+    "twilio": "^6.4.1",
+    "ws": "^8.23.4"
+  }
+}
