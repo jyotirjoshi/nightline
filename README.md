@@ -15,14 +15,14 @@ Use Node 22+, run `npm ci` then `npm test`. To play locally run `python -m http.
 ## Inside the call
 
 1. api/call.js validates the Twilio signature. TwiML Gather accepts speech or a digit. story.js ranks the reply against scene-specific examples. The operator has authored dialogue and a bounded set of states. There is no generative model.
-2. Connect Stream opens a bidirectional Twilio Media Stream to api/radio.js. The server validates the upgrade and processes 8 kHz mu-law frames. pulse.js detects separated bursts. DTMF 3 provides a keypad alternative.
+2. Connect Stream opens a bidirectional Twilio Media Stream to api/radio.mjs and radio.cjs. The server validates the upgrade and processes 8 kHz mu-law frames. pulse.js detects separated bursts. DTMF 3 provides a keypad alternative.
 3. Audio responses in voice/ are synthetic speech. The test exercises the local WebSocket path with simulated audio. Noise and compression on actual calls may affect detection.
 
 ## Connect a number
 
 Deploy the root on Vercel with WebSocket support. Configure NIGHTLINE_HOST as the bare production hostname and TWILIO_AUTH_TOKEN as a server secret. Set a Twilio voice number's incoming webhook to POST https://YOUR-HOST/api/call. Test speech, silence, keypad and signal timing from a permitted caller. Set TWILIO_NUMBER in international E.164 format before testing. Only signed inbound calls to this number are accepted. Set PUBLISH_LINE=yes only when ready to display the public game line. Redeploy after changing variables. Check trial caller restrictions and usage limits before opening access.
 
-The first preview is browser-only. A real phone call and judge access are pending verification.
+The public video shows the browser rehearsal. The deployed server passed a signed synthetic test across speech, keypad, and WebSocket routes. The test received 69,947 bytes of closing audio after a keypad signal. This verifies the server side only. Twilio trial restrictions may limit callers. The phone number is provided privately to judges.
 
 ## Credits
 

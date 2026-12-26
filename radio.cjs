@@ -3,14 +3,14 @@ const fs=require('node:fs')
 const path=require('node:path')
 const twilio=require('twilio')
 const {WebSocketServer}=require('ws')
-const {detector}=require('../pulse')
+const {detector}=require('./pulse')
 const server=http.createServer((req,res)=>res.writeHead(426).end())
-const wss=new WebSocketServer({noServer:true,maxPayload:65536})
-server.on('upgrade',(req,socket,head)=>{
+const wss=new WebSocketServer({server,maxPayload:65536,verifyClient({req}){
  const host=process.env.NIGHTLINE_HOST,token=process.env.TWILIO_AUTH_TOKEN
- if(!host||!token||!twilio.validateRequest(token,req.headers['x-twilio-signature']||'','https://'+host+'/api/radio',{}))return socket.destroy()
- wss.handleUpgrade(req,socket,head,ws=>wss.emit('connection',ws))
-})
+ const sig=req.headers['x-twilio-signature']
+ if(!host||!token||!sig)return false
+ return twilio.validateRequest(token,sig,'https://'+host+'/api/radio',{})
+}})
 const clips={home:fs.readFileSync(path.join(process.cwd(),'voice/home.ulaw')),retry:fs.readFileSync(path.join(process.cwd(),'voice/retry.ulaw')),timeout:fs.readFileSync(path.join(process.cwd(),'voice/timeout.ulaw'))}
 wss.on('connection',ws=>{
  let streamSid,detect=detector(),locked=false,ended=false
