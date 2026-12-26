@@ -20,7 +20,7 @@ Use Node 22+, run `npm ci` then `npm test`. To play locally run `python -m http.
 
 ## Connect a number
 
-Deploy the root on Vercel with WebSocket support. Configure PUBLIC_HOST as the bare production hostname and TWILIO_AUTH_TOKEN as a server secret. Set a Twilio voice number's incoming webhook to POST https://YOUR-HOST/api/call. Test speech, silence, keypad and signal timing from a permitted caller. Set TWILIO_NUMBER in international E.164 format only when ready to display the public game line. Redeploy after changing variables. Check trial caller restrictions and usage limits before opening access.
+Deploy the root on Vercel with WebSocket support. Configure NIGHTLINE_HOST as the bare production hostname and TWILIO_AUTH_TOKEN as a server secret. Set a Twilio voice number's incoming webhook to POST https://YOUR-HOST/api/call. Test speech, silence, keypad and signal timing from a permitted caller. Set TWILIO_NUMBER in international E.164 format before testing. Only signed inbound calls to this number are accepted. Set PUBLISH_LINE=yes only when ready to display the public game line. Redeploy after changing variables. Check trial caller restrictions and usage limits before opening access.
 
 The first preview is browser-only. A real phone call and judge access are pending verification.
 

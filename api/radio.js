@@ -7,7 +7,7 @@ const {detector}=require('../pulse')
 const server=http.createServer((req,res)=>res.writeHead(426).end())
 const wss=new WebSocketServer({noServer:true,maxPayload:65536})
 server.on('upgrade',(req,socket,head)=>{
- const host=process.env.PUBLIC_HOST,token=process.env.TWILIO_AUTH_TOKEN
+ const host=process.env.NIGHTLINE_HOST,token=process.env.TWILIO_AUTH_TOKEN
  if(!host||!token||!twilio.validateRequest(token,req.headers['x-twilio-signature']||'','https://'+host+'/api/radio',{}))return socket.destroy()
  wss.handleUpgrade(req,socket,head,ws=>wss.emit('connection',ws))
 })
