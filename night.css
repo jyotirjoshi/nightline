@@ -2,3 +2,12 @@
 @media(max-width:850px){body{max-width:630px}main{grid-template-columns:1fr}.scene{min-height:310px}.heading{top:9%;left:6%}h1{font-size:51px;margin-top:10px;letter-spacing:-2px}.route{bottom:5%}.panel{gap:15px}.transmit{padding:15px}.transmit p{font-size:16px}.logo{font-size:21px;gap:6px}.logo svg{width:30px}header{padding:15px 0;flex-wrap:wrap;gap:6px}.pill{font-size:12px}#reset{font-size:12px;padding:9px}small{font-size:11px}.stops{font-size:12px}#choices button{font-size:15px;padding:12px 10px}.panel{padding:18px}footer{flex-wrap:wrap}#spectrum{height:35px}.scene #sky svg{object-fit:cover}}
 @media(max-width:450px){.pill{order:3;width:100%;padding-left:3px}.scene{min-height:262px}#line{margin:13px 14px 8px}.heading small{letter-spacing:1px}h1{font-size:44px}.route small{display:none}.job{font-size:12px}.lights{gap:4px}.lights i{width:15px}}
 @media(prefers-reduced-motion:reduce){.active i{animation:none}}
+
+#watch{color:#ffcf88;border-color:#70593e;background:#ffbf720b;margin-left:auto;margin-right:12px}
+#watch:hover{background:#ffbf7220}
+#recording{width:min(920px,96%);padding:20px}
+#recording video{display:block;background:#0d192a;width:100%;aspect-ratio:16/9;max-height:62vh;margin-top:14px;border-radius:12px}
+#recording p{font-size:15px;margin-bottom:0}
+#dismiss{white-space:nowrap}
+@media(max-width:620px){#watch{font-size:12px;margin-right:0;padding:8px}#recording{padding:12px}#recording small{letter-spacing:1px}#recording p{font-size:13px}#dismiss{padding:7px}}
+@media(max-width:380px){header .logo{font-size:18px;gap:3px}#watch{font-size:11px;padding:7px}header #reset{padding:6px}.logo svg{width:23px}}

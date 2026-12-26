@@ -9,7 +9,10 @@ const wss=new WebSocketServer({server,maxPayload:65536,verifyClient({req}){
  const host=process.env.NIGHTLINE_HOST,token=process.env.TWILIO_AUTH_TOKEN
  const sig=req.headers['x-twilio-signature']
  if(!host||!token||!sig)return false
- return twilio.validateRequest(token,sig,'https://'+host+'/api/radio',{})
+ // Twilio can sign the WebSocket URL or the HTTPS upgrade URL with a trailing slash.
+ const target=host+'/api/radio'
+ return ['wss://','https://'].some(protocol=>['','/'].some(suffix=>
+  twilio.validateRequest(token,sig,protocol+target+suffix,{})))
 }})
 const clips={home:fs.readFileSync(path.join(process.cwd(),'voice/home.ulaw')),retry:fs.readFileSync(path.join(process.cwd(),'voice/retry.ulaw')),timeout:fs.readFileSync(path.join(process.cwd(),'voice/timeout.ulaw'))}
 wss.on('connection',ws=>{

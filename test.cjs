@@ -45,3 +45,8 @@ assert.equal(simulate(valid),200)
 assert.equal(simulate(valid,'invalid'),403)
 assert.equal(simulate({...valid,Direction:'outbound-api'}),403)
 assert.equal(simulate({...valid,To:'+12025550102'}),403)
+const clientCall={Direction:'inbound',From:'client:operator'}
+assert.equal(simulate(clientCall),200)
+assert.equal(simulate(clientCall,'invalid'),403)
+assert.equal(simulate({...clientCall,Direction:'outbound-api'}),403)
+assert.equal(simulate({...clientCall,From:'anonymous'}),403)

@@ -1,9 +1,14 @@
 <!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NightLine • The last crossing</title><link rel="stylesheet" href="night.css">
-<header><div class="logo"><svg width="37" height="37" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#ffc774"/><path d="M7 20h4l3-7 4 15 4-19 3 16 3-5h4" fill="none" stroke="#142033" stroke-width="2.3"/></svg>NightLine</div><div class="pill" id="state">Browser rehearsal</div><button id="reset">↻ &nbsp; Restart</button></header>
+<header><div class="logo"><svg width="37" height="37" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#ffc774"/><path d="M7 20h4l3-7 4 15 4-19 3 16 3-5h4" fill="none" stroke="#142033" stroke-width="2.3"/></svg>NightLine</div><div class="pill" id="state">Browser rehearsal</div><button id="watch" aria-haspopup="dialog">▶ &nbsp; Real call · 0:34</button><button id="reset">↻ &nbsp; Restart</button></header>
 <main><section class="scene"><div id="sky"></div><div class="heading"><small>THE NORTH PASS &nbsp; / &nbsp; 23:47</small><h1>The last<br><em>crossing</em></h1></div><div class="route"><small id="location">Signal box 09</small><div id="line"></div><div class="stops"><span>Signal box</span><span>Quarry</span><span>Tunnel</span><span>Harbor</span></div></div></section>
 <section class="panel"><div class="top"><small id="step"></small><div class="lights" id="lights"></div></div><h2 id="title"></h2>
 <div class="transmit"><div class="top"><div class="sender"><div class="sig">M</div><div>Mara <div class="job">Night operator</div></div></div><button id="listen">▷ &nbsp; Listen</button></div><div id="spectrum" aria-hidden="true"></div><p id="message" aria-live="polite"></p></div>
 <div id="choices"></div><form id="speech"><input id="answer" placeholder="Type a radio reply…" maxlength="120" aria-label="Radio reply"><button>Send ↗</button></form><div class="top bottom"><button id="history">Transmission log</button><span id="count"></span></div></section></main>
 <footer><div><strong>Play by phone</strong><p id="phone">Checking the telephone connection…</p></div><button id="help">How to play &nbsp; ↗</button></footer>
-<dialog><div class="top"><h2 id="dialogtitle"></h2><button id="close">Close ×</button></div><div id="content"></div></dialog>
+<dialog id="info"><div class="top"><h2 id="dialogtitle"></h2><button id="close">Close ×</button></div><div id="content"></div></dialog>
+<dialog id="recording" aria-labelledby="recordTitle">
+<div class="top"><small id="recordTitle">NightLine &nbsp; / &nbsp; Twilio Client call</small><button id="dismiss">Close ×</button></div>
+<video controls preload="none" playsinline src="live-call.mp4" aria-label="Real Twilio Client call with Mara"><track kind="captions" src="live-call.vtt" srclang="en" label="English" default></video>
+<p>Listen for the change when the caller chooses the tunnel. This edited call ends at the gate prompt. Try the final signal in the browser rehearsal.</p>
+</dialog>
 <script src="story.js"></script><script src="landscape.js"></script><script src="console.js"></script></html>

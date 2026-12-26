@@ -54,7 +54,11 @@ $('history').onclick=()=>show('Transmission log',log)
 $('help').onclick=()=>show('How to play',['Read or listen to Mara’s clues. Type a short reply or pick a station and a route. Ask for a repeat by typing “repeat”.','In the browser, the last button simulates two signals. On the phone you make two short sounds or press 3. Browser replies stay in this tab.','This is a fictional railway puzzle. Calls use Twilio speech recognition and audio processing. No caller audio is saved by the app.'])
 reset()
 if(!('speechSynthesis' in window))$('listen').hidden=true
-fetch('/api/call').then(r=>r.json()).then(({number})=>{
+fetch('/api/call').then(r=>r.json()).then(({number,configured})=>{
+ if(!number&&configured){
+  $('phone').textContent='Trial line for verified callers. Use the number in the judging instructions.'
+  return
+ }
  if(!number)throw Error()
  const a=document.createElement('a');a.className='dial';a.href='tel:'+number;a.textContent='Call '+number;$('phone').replaceChildren(a,'  Carrier rates may apply.')
 }).catch(()=>{$('phone').textContent='Phone line offline. Try all three scenes in the browser.'})
@@ -63,3 +67,20 @@ const fit=()=>{
  svg.setAttribute('viewBox',innerWidth<=850?'0 104 660 495':'0 0 660 740')
 }
 fit();addEventListener('resize',fit)
+
+const recording=$('recording'),clip=recording.querySelector('video')
+function watchCall(){
+ stop()
+ if(!recording.open)recording.showModal()
+ clip.currentTime=0
+ clip.play().catch(()=>{})
+}
+$('watch').onclick=watchCall
+$('dismiss').onclick=()=>recording.close()
+recording.onclose=()=>{
+ clip.pause()
+ if(location.hash==='#call')history.replaceState(null,'',location.pathname+location.search)
+ $('watch').focus()
+}
+if(location.hash==='#call') watchCall()
+addEventListener('hashchange',()=>{if(location.hash==='#call')watchCall()})
